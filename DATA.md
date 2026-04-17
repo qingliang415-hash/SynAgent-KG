@@ -36,31 +36,25 @@ Then place it at:
 data/raw/OmicsExpressionProteinCodingGenesTPMLogp1.csv
 ```
 
-### 3. `sample_info.csv` provenance
+### 3. `sample_info.csv` source
 
 The `sample_info.csv` used by this repository is the metadata table that maps cell-line aliases to `DepMap_ID`.
 
-Based on:
-
-- the expired direct URL you provided, which points to Figshare file id `35020903`
-- the exact schema expected by this codebase
-- the actual local file now placed in `data/raw/sample_info.csv`
-
-the source can be identified with high confidence as the DepMap `sample_info.csv` distributed via Figshare file:
+The source of `sample_info.csv` is **DepMap**. In practice, this file corresponds to the DepMap metadata table distributed via the following Figshare file:
 
 - `https://ndownloader.figshare.com/files/35020903`
 
-and most likely associated with the Broad DepMap **22Q2 Public** release:
+and is most likely associated with the Broad DepMap **22Q2 Public** release:
 
 - `https://figshare.com/articles/dataset/DepMap_22Q2_Public/19700056`
 
-Why this identification is strong:
+Supporting evidence:
 
 - your current local file has `1840` rows and `29` columns
 - its columns include `DepMap_ID`, `cell_line_name`, `stripped_cell_line_name`, `CCLE_Name`, `alias`, `Sanger_Model_ID`, `lineage`, and related DepMap metadata fields
 - public DepMap examples that read file `35020903` report the same dimensions and schema
 
-So for practical repository documentation, it is reasonable to state that `sample_info.csv` comes from the DepMap metadata release served via Figshare file `35020903`. The only remaining uncertainty is the historical release label if one wants to prove it from the file contents alone; the file itself does not appear to embed an explicit quarter tag.
+For repository documentation, we therefore describe `sample_info.csv` simply as coming from **DepMap**. The only remaining uncertainty is the exact historical release tag if one wants to prove the quarter from file contents alone, because the file itself does not appear to embed an explicit quarter label.
 
 ## Rebuild order
 
