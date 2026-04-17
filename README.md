@@ -1,1 +1,1 @@
-# neurograph
+# SynAgent-KG
