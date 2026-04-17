@@ -73,23 +73,50 @@ python tools/create_kfold_splits.py --mode cold_start --k 10
 - `data/processed/test_cold_start.csv`
 - `data/processed/kfold_splits.pkl`
 
-`tools/create_kfold_splits.py` generates fold-wise files such as:
+`tools/create_kfold_splits.py` generates fold-wise files for **both** split modes:
 
 - `data/processed/kfold/cold_start/fold_0/train_cold_start.csv`
 - `data/processed/kfold/cold_start/fold_0/test_cold_start.csv`
+- `data/processed/kfold/random/fold_0/train_cold_start.csv`
+- `data/processed/kfold/random/fold_0/test_cold_start.csv`
+
+In other words, `create_kfold_splits.py` is used to materialize 10-fold datasets under:
+
+- `data/processed/kfold/cold_start/`
+- `data/processed/kfold/random/`
+
+For final retraining on the full internal dataset, the repository also uses `tools/create_full_retrain_split.py`, which writes:
+
+- `data/processed/final_retrain/cold_start/train_cold_start.csv`
+- `data/processed/final_retrain/cold_start/test_cold_start.csv`
+- `data/processed/final_retrain/cold_start/full_retrain_all.csv`
+
+and similarly under:
+
+- `data/processed/final_retrain/random/`
 
 ## What is actually used
 
-The current training and baseline code uses a mixed pipeline rather than a single preprocessing branch.
+The current repository uses multiple downstream split products rather than a single pair of CSV files.
 
-The most important runtime files are:
+Files used in practice include:
 
-- `data/processed/train_cold_start.csv`
-- `data/processed/test_cold_start.csv`
+- `data/processed/kfold/cold_start/...` and `data/processed/kfold/random/...`
+  for fold-based evaluation scripts
+- `data/processed/final_retrain/cold_start/train_cold_start.csv`
+  and related files under `data/processed/final_retrain/`
+  for final retraining / platform-facing runtime configuration
 - `data/processed/drug_smiles_map.pkl`
 - `data/processed/cell_line_features.pkl`
 
-So `tools/` alone is **not** sufficient for the full active pipeline: `src/data/preprocess_data.py` is also required.
+Although `src/data/preprocess_data.py` also writes root-level files such as:
+
+- `data/processed/train_cold_start.csv`
+- `data/processed/test_cold_start.csv`
+
+those are not the only effective runtime files in this repository, and they are not the main files referenced by the final retraining / platform path.
+
+So `tools/` is important for the active pipeline, and `tools/create_full_retrain_split.py` is part of that practical data flow. At the same time, `src/data/preprocess_data.py` is still required for artifacts such as `drug_smiles_map.pkl`.
 
 ## Repository policy
 
