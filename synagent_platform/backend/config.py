@@ -47,7 +47,7 @@ def _env_path(name: str, default: str) -> Path:
 
 def load_config() -> AppConfig:
     project_root = _env_path("SYNAGENT_PROJECT_ROOT", ".")
-    frontend_dir = _env_path("SYNAGENT_FRONTEND_DIR", str(project_root / "nero_platform" / "frontend"))
+    frontend_dir = _env_path("SYNAGENT_FRONTEND_DIR", str(project_root / "synagent_platform" / "frontend"))
     literature_env = os.getenv("SYNAGENT_LITERATURE_EVIDENCE_JSON", "").strip()
     literature_path = Path(literature_env).expanduser().resolve() if literature_env else None
 
@@ -66,7 +66,7 @@ def load_config() -> AppConfig:
         ),
         model_checkpoint_path=_env_path(
             "SYNAGENT_MODEL_CHECKPOINT",
-            str(project_root / "results_final_retrain" / "cold_start" / "neurograph" / "best_model.pt"),
+            str(project_root / "results_final_retrain" / "cold_start" / "synagent-kg" / "best_model.pt"),
         ),
         reference_data_csv=_env_path(
             "SYNAGENT_REFERENCE_DATA_CSV",
@@ -118,6 +118,6 @@ def load_config() -> AppConfig:
         internal_api_token=os.getenv("SYNAGENT_INTERNAL_API_TOKEN", "").strip(),
         service_registry_path=_env_path(
             "SYNAGENT_SERVICE_REGISTRY",
-            str(project_root / "nero_platform" / "runtime" / "backend_registry.json"),
+            str(project_root / "synagent_platform" / "runtime" / "backend_registry.json"),
         ),
     )

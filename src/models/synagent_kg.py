@@ -18,7 +18,7 @@ from src.models.multi_task_head import MultiTaskHead
 logger = logging.getLogger(__name__)
 
 
-class NeuroGraphSynergy(nn.Module):
+class SynAgentKGSynergy(nn.Module):
 
     def __init__(
         self,

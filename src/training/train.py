@@ -17,7 +17,7 @@ from tqdm import tqdm
 
 from src.features.structural_features import get_node_dim, get_edge_dim
 from src.models.contrastive_alignment import ContrastiveAlignment
-from src.models.neurograph import NeuroGraphSynergy
+from src.models.synagent_kg import SynAgentKGSynergy
 from src.training.curriculum import CurriculumTrainer
 from src.training.dataset import DrugCombDataset, collate_fn
 from src.training.losses import FixedWeightedLoss, UncertaintyWeightedLoss
@@ -163,7 +163,7 @@ def build_dataset_compat(
 class Trainer:
     def __init__(
         self,
-        model: NeuroGraphSynergy,
+        model: SynAgentKGSynergy,
         train_loader: DataLoader,
         val_loader: Optional[DataLoader] = None,
         device: str = "cuda",
@@ -781,7 +781,7 @@ def main():
     num_total_targets = getattr(fit_dataset, "num_total_targets", 0)
     adjusted_num_targets = num_total_targets + 1 if num_total_targets > 0 else 0
 
-    model = NeuroGraphSynergy(
+    model = SynAgentKGSynergy(
         hidden_dim=model_config.get("hidden_dim", 128),
         node_dim=get_node_dim(),
         edge_dim=get_edge_dim(),

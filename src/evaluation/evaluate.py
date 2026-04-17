@@ -22,7 +22,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.append(str(ROOT_DIR))
 
-from src.models.neurograph import NeuroGraphSynergy
+from src.models.synagent_kg import SynAgentKGSynergy
 from src.training.dataset import DrugCombDataset, collate_fn
 from src.features.structural_features import get_node_dim, get_edge_dim
 
@@ -34,7 +34,7 @@ class Evaluator:
 
     def __init__(
         self,
-        model: NeuroGraphSynergy,
+        model: SynAgentKGSynergy,
         data_loader: DataLoader,
         device: str = 'cuda'
     ):
@@ -395,7 +395,7 @@ def main():
     logger.info(f"  - Use Motif GNN: {use_motif_gnn} {'(来自配置文件)' if args.config and 'use_motif_gnn' in model_config else '(使用默认值)'}")
 
 
-    model = NeuroGraphSynergy(
+    model = SynAgentKGSynergy(
         hidden_dim=hidden_dim,
         node_dim=get_node_dim(),
         edge_dim=get_edge_dim(),

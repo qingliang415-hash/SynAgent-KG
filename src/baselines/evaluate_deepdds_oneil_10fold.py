@@ -32,7 +32,7 @@ logger = logging.getLogger(__name__)
 
 
 # =========================
-# Top-k helpers (aligned to current NeuroGraph external protocol)
+# Top-k helpers (aligned to current SynAgent-KG external protocol)
 # =========================
 TOPK_FIELDS_ORDER = [
     "EF@1%",
@@ -399,7 +399,7 @@ def run_deepdds_oneil_10fold_eval(args):
             mse = float(mean_squared_error(y_t, y_p))
             rmse = float(np.sqrt(mse))
             pcc = safe_pcc(y_t, y_p)
-            # Align binary threshold with current NeuroGraph external protocol for fair comparison
+            # Align binary threshold with current SynAgent-KG external protocol for fair comparison
             bin_y = (y_t >= args.classification_threshold).astype(int)
             auc = safe_auc(bin_y, y_p)
 

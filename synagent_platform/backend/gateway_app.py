@@ -47,7 +47,7 @@ def load_gateway_config() -> GatewayConfig:
 
 
 cfg = load_gateway_config()
-app = FastAPI(title="NeuroGraph Platform Gateway", version="1.0.0")
+app = FastAPI(title="SynAgent-KG Platform Gateway", version="1.0.0")
 
 
 app.add_middleware(
@@ -90,7 +90,7 @@ def _proxy_get(path: str):
     reg = _load_registry()
     headers = {}
     if reg["token"]:
-        headers["x-neurograph-internal-token"] = reg["token"]
+        headers["x-synagent-kg-internal-token"] = reg["token"]
 
     url = f"{reg['backend_url']}{path}"
     try:
@@ -110,7 +110,7 @@ def _proxy_post(path: str, payload: Dict[str, Any]):
     reg = _load_registry()
     headers = {"Content-Type": "application/json"}
     if reg["token"]:
-        headers["x-neurograph-internal-token"] = reg["token"]
+        headers["x-synagent-kg-internal-token"] = reg["token"]
 
     url = f"{reg['backend_url']}{path}"
     try:

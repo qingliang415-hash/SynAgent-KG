@@ -1,1 +1,1 @@
-"""NeuroGraph platform backend package."""
+"""SynAgent-KG platform backend package."""

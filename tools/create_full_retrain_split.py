@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Generate a full-data retrain split for final NeuroGraph training.
+Generate a full-data retrain split for final SynAgent-KG training.
 
 Outputs:
 data/processed/final_retrain/<mode>/
@@ -134,7 +134,7 @@ def cold_start_split(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Create a full-data retrain split for final NeuroGraph training")
+    parser = argparse.ArgumentParser(description="Create a full-data retrain split for final SynAgent-KG training")
     parser.add_argument("--source_file", type=str, default="data/processed/synergy_data_clean.csv")
     parser.add_argument("--output_root", type=str, default="data/processed/final_retrain")
     parser.add_argument("--mode", type=str, default="cold_start", choices=["random", "cold_start"])

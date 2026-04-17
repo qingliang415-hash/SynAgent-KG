@@ -12,7 +12,7 @@ import yaml
 from torch_geometric.data import Batch
 
 from src.features.structural_features import get_edge_dim, get_node_dim, smiles_to_graph
-from src.models.neurograph import NeuroGraphSynergy
+from src.models.synagent_kg import SynAgentKGSynergy
 
 from .config import AppConfig
 from .evidence_store import LiteratureEvidenceStore
@@ -253,7 +253,7 @@ def compress_target_evidence(
     }
 
 
-class NeuroGraphPlatformService:
+class SynAgentKGPlatformService:
     def __init__(self, config: AppConfig):
         self.config = config
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -327,7 +327,7 @@ class NeuroGraphPlatformService:
         unique_cells = sorted(reference_df["cell_line_id"].astype(str).str.strip().unique().tolist())
         return {cid: idx + 1 for idx, cid in enumerate(unique_cells)}
 
-    def _load_model(self) -> NeuroGraphSynergy:
+    def _load_model(self) -> SynAgentKGSynergy:
         model_config = self.model_cfg.get("model", {})
         adjusted_num_targets = self.num_total_targets + 1 if self.num_total_targets > 0 else 0
 
@@ -339,7 +339,7 @@ class NeuroGraphPlatformService:
         print("[DEBUG] model_config.use_kg_augmentation =", model_config.get("use_kg_augmentation"))
         print("[DEBUG] model_config.use_motif_gnn =", model_config.get("use_motif_gnn"))
 
-        model = NeuroGraphSynergy(
+        model = SynAgentKGSynergy(
             hidden_dim=model_config.get("hidden_dim", 128),
             node_dim=get_node_dim(),
             edge_dim=get_edge_dim(),
@@ -484,7 +484,7 @@ class NeuroGraphPlatformService:
         evidence.append({
             "source_id": "S1",
             "source_type": "model_output",
-            "title": "NeuroGraph prediction",
+            "title": "SynAgent-KG prediction",
             "snippet": (
                 f"Predicted synergy score={prediction.synergy_score:.4f}; "
                 f"label_score={prediction.synergy_label_score:.4f}; "

@@ -6,14 +6,14 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import load_config
-from .inference_service import NeuroGraphPlatformService
+from .inference_service import SynAgentKGPlatformService
 from .schemas import MetaResponse, PredictionRequest, PredictionResponse
 
 
 config = load_config()
-service = NeuroGraphPlatformService(config)
+service = SynAgentKGPlatformService(config)
 
-app = FastAPI(title="NeuroGraph Platform Backend", version="1.1.0")
+app = FastAPI(title="SynAgent-KG Platform Backend", version="1.1.0")
 
 
 app.add_middleware(
@@ -30,7 +30,7 @@ def _check_internal_token(request: Request) -> None:
     if not expected:
         return
 
-    received = request.headers.get("x-neurograph-internal-token", "").strip()
+    received = request.headers.get("x-synagent-kg-internal-token", "").strip()
     if received != expected:
         raise HTTPException(status_code=401, detail="Invalid internal API token.")
 

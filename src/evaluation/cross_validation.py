@@ -13,7 +13,7 @@ from typing import Dict, List
 import torch
 from torch.utils.data import DataLoader, Subset
 
-from src.models.neurograph import NeuroGraphSynergy
+from src.models.synagent_kg import SynAgentKGSynergy
 from src.training.dataset import DrugCombDataset, collate_fn
 from src.evaluation.evaluate import Evaluator, print_metrics
 
@@ -112,7 +112,7 @@ def main():
 
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     results = run_kfold_cv(
-        NeuroGraphSynergy,
+        SynAgentKGSynergy,
         dataset,
         Path(args.splits),
         device=device,

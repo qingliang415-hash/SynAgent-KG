@@ -1,2 +1,3 @@
 from .cell_line_tower import CellLineTower
 from .cell_line_expression_tower import CellLineExpressionTower
+from .synagent_kg import SynAgentKGSynergy
