@@ -36,25 +36,17 @@ Then place it at:
 data/raw/OmicsExpressionProteinCodingGenesTPMLogp1.csv
 ```
 
-### 3. `sample_info.csv` source
+### 3. Cell-line metadata
 
-The `sample_info.csv` used by this repository is the metadata table that maps cell-line aliases to `DepMap_ID`.
+`sample_info.csv` should be downloaded from **Figshare** using the following direct link:
 
-The source of `sample_info.csv` is **DepMap**. In practice, this file corresponds to the DepMap metadata table distributed via the following Figshare file:
+- https://ndownloader.figshare.com/files/35020903
 
-- `https://ndownloader.figshare.com/files/35020903`
+Then place it at:
 
-and is most likely associated with the Broad DepMap **22Q2 Public** release:
-
-- `https://figshare.com/articles/dataset/DepMap_22Q2_Public/19700056`
-
-Supporting evidence:
-
-- your current local file has `1840` rows and `29` columns
-- its columns include `DepMap_ID`, `cell_line_name`, `stripped_cell_line_name`, `CCLE_Name`, `alias`, `Sanger_Model_ID`, `lineage`, and related DepMap metadata fields
-- public DepMap examples that read file `35020903` report the same dimensions and schema
-
-For repository documentation, we therefore describe `sample_info.csv` simply as coming from **DepMap**. The only remaining uncertainty is the exact historical release tag if one wants to prove the quarter from file contents alone, because the file itself does not appear to embed an explicit quarter label.
+```text
+data/raw/sample_info.csv
+```
 
 ## Rebuild order
 
