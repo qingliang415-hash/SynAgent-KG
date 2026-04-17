@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroGraph Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <h1>NeuroGraph Platform</h1>
+        <p>Drug-pair synergy prediction with evidence-grounded LLM interpretation.</p>
+      </div>
+      <div id="healthBadge" class="badge">Loading backend status...</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Input</h2>
+        <div class="field">
+          <label for="drugA">Drug A</label>
+          <input id="drugA" list="drugList" placeholder="Enter Drug A" />
+        </div>
+        <div class="field">
+          <label for="drugB">Drug B</label>
+          <input id="drugB" list="drugList" placeholder="Enter Drug B" />
+        </div>
+        <div class="field">
+          <label for="cellLine">Cell line</label>
+          <input id="cellLine" list="cellLineList" placeholder="Enter cell line" />
+        </div>
+        <div class="inline-field">
+          <input type="checkbox" id="explain" checked />
+          <label for="explain">Generate LLM explanation</label>
+        </div>
+        <button id="predictBtn">Run prediction</button>
+        <p class="hint">The LLM layer uses only structured evidence and optional local literature sources. It does not invent unsupported references.</p>
+      </section>
+
+      <section class="card">
+        <h2>Prediction</h2>
+        <div id="predictionBox" class="empty-state">No prediction yet.</div>
+      </section>
+
+      <section class="card full-width">
+        <h2>Structured evidence</h2>
+        <div id="evidenceBox" class="empty-state">No evidence yet.</div>
+      </section>
+
+      <section class="card full-width">
+        <h2>LLM explanation</h2>
+        <div id="explanationBox" class="empty-state">No explanation yet.</div>
+      </section>
+    </main>
+  </div>
+
+  <datalist id="drugList"></datalist>
+  <datalist id="cellLineList"></datalist>
+  <script src="/static/app.js"></script>
+</body>
+</html>

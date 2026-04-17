@@ -1,0 +1,68 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.crt
+
+# Runtime/service registry artifacts
+runtime/
+**/runtime/
+*registry*.json
+
+# Logs
+logs/
+*.log
+
+# Model checkpoints and experiment outputs
+checkpoints/
+results/
+results_*/
+paper_outputs/
+paper_outputs_*/
+*_assets/
+paper_assets/
+paper_assets_v*/
+
+# Large data artifacts
+data/raw/
+data/processed/
+
+# Keep lightweight placeholders if added later
+!data/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python packaging / notebooks
+dist/
+build/
+.ipynb_checkpoints/

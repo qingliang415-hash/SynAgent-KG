@@ -1,0 +1,14 @@
+{
+  "AZD1775||Olaparib": [
+    {
+      "source_id": "L1",
+      "source_type": "literature",
+      "title": "Example evidence record",
+      "snippet": "Replace this example with a real curated abstract snippet or sentence that supports the combination or related mechanism.",
+      "meta": {
+        "pmid": "PMID:00000000",
+        "doi": "10.0000/example"
+      }
+    }
+  ]
+}

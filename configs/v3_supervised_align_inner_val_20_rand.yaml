@@ -1,0 +1,45 @@
+model:
+  hidden_dim: 256
+  num_structural_layers: 4
+  num_heads: 8
+  dropout: 0.25
+  use_kg_augmentation: true
+  use_motif_gnn: true
+
+training:
+  batch_size: 128
+  num_epochs: 50
+  lr: 0.0001
+  weight_decay: 5.5e-5
+
+  split_mode: "random"
+  train_path_override: "data/processed/train_cold_start.csv"
+  test_path_override: "data/processed/test_cold_start.csv"
+
+  inner_val_ratio: 0.1
+  seed: 42
+  num_workers: 3
+
+  use_contrastive: true
+  contrastive_weight: 0.0
+
+  modality_dropout_prob: 0.1
+
+  scheduler_type: "cosine_warmup"
+  warmup_epochs: 5
+  scheduler_patience: 10
+
+  early_stop_metric: "loss"
+  early_stop_patience: 10
+
+  use_ema: false
+  ema_decay: 0.999
+  use_curriculum: false
+
+  grad_clip_norm: 5.0
+
+  reg_weight: 10.0
+  cls_weight: 1.0
+  use_uncertainty_weighted_loss: false
+
+device: "cuda"
